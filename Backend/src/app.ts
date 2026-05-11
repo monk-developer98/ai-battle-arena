@@ -1,14 +1,12 @@
 import  express  from "express";
-import useGraph from './services/graph.ai.service.js'
+import runGraph from './services/graph.ai.service.js'
 
 const app = express()
 
-app.get("/health",(req,res)=>{
-    res.status(200).json({status: 'ok'})
+app.get("/", async (req,res)=>{
+    const result = await runGraph("Write an code for Factorial funtion in js.")
+    res.json(result)
 })
 
-app.post("/use-graph" ,async (req,res)=>{
-    await useGraph("What is Capital of france")
-})
 
 export default app
